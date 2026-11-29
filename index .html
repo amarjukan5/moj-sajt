@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aščinica Azur – Domaća Hrana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green:   #1C3A2A;
+    --cream:   #F0E8D5;
+    --copper:  #C4743B;
+    --parch:   #E8DCC8;
+    --char:    #2C2416;
+    --muted:   #8A7B62;
+    --white:   #FAF6EF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--green);
+    color: var(--cream);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(28, 58, 42, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(196, 116, 59, 0.25);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--copper); }
+  nav ul { list-style: none; display: flex; gap: 36px; }
+  nav ul a {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--parch);
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+  nav ul a:hover { opacity: 1; color: var(--copper); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(196,116,59,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 24px;
+    opacity: 0.9;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--copper);
+    display: block;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-style: italic;
+    color: var(--parch);
+    opacity: 0.7;
+    margin: 28px 0 48px;
+    max-width: 480px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 14px 36px;
+    border: 1.5px solid var(--copper);
+    color: var(--copper);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+  }
+  .btn:hover { background: var(--copper); color: var(--white); }
+  .btn-solid {
+    background: var(--copper); color: var(--white); border-color: var(--copper);
+  }
+  .btn-solid:hover { background: #a85e2a; }
+
+  /* ── KILIM DIVIDER ── */
+  .kilim {
+    width: 100%; height: 28px;
+    display: block;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--parch);
+    color: var(--char);
+    padding: 88px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 24px;
+    color: var(--green);
+  }
+  .about-text p {
+    font-size: 1.05rem;
+    color: #3A2E1F;
+    margin-bottom: 16px;
+    opacity: 0.85;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .stat-box {
+    background: var(--green);
+    color: var(--cream);
+    padding: 32px 28px;
+    border-left: 3px solid var(--copper);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--copper);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-top: 6px;
+  }
+
+  /* ── SPECIALTIES ── */
+  .menu {
+    background: var(--green);
+    padding: 88px 48px;
+  }
+  .section-title {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .section-title .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--copper);
+    display: block;
+    margin-bottom: 14px;
+  }
+  .section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--cream);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .menu-item {
+    background: rgba(240,232,213,0.05);
+    border: 1px solid rgba(196,116,59,0.18);
+    padding: 40px 32px;
+    transition: background 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-item::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--copper);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .menu-item:hover { background: rgba(196,116,59,0.08); border-color: rgba(196,116,59,0.4); }
+  .menu-item:hover::before { transform: scaleX(1); }
+  .menu-item-icon {
+    font-size: 1.8rem; margin-bottom: 16px; display: block;
+  }
+  .menu-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+  .menu-item p {
+    font-size: 0.92rem;
+    color: var(--parch);
+    opacity: 0.65;
+    line-height: 1.6;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews {
+    background: var(--char);
+    padding: 88px 48px;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .review-card {
+    background: rgba(240,232,213,0.06);
+    border-left: 3px solid var(--copper);
+    padding: 32px 28px;
+  }
+  .review-stars { color: var(--copper); font-size: 0.9rem; margin-bottom: 12px; letter-spacing: 2px; }
+  .review-text {
+    font-style: italic;
+    font-size: 0.98rem;
+    color: var(--parch);
+    opacity: 0.85;
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+  .review-author {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── RADNO VRIJEME / CTA ── */
+  .info {
+    background: var(--parch);
+    color: var(--char);
+    padding: 88px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 32px;
+  }
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table tr { border-bottom: 1px solid rgba(28,58,42,0.12); }
+  .hours-table td { padding: 12px 0; font-size: 0.95rem; color: #3A2E1F; }
+  .hours-table td:last-child { text-align: right; font-weight: 400; color: var(--green); }
+  .hours-note {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--muted);
+    background: rgba(196,116,59,0.1);
+    padding: 14px 16px;
+    border-left: 3px solid var(--copper);
+  }
+  .contact-block p {
+    font-size: 1rem; color: #3A2E1F; margin-bottom: 12px; opacity: 0.8;
+  }
+  .contact-block a {
+    color: var(--green); text-decoration: none; font-weight: 400;
+    border-bottom: 1px solid rgba(28,58,42,0.3);
+  }
+  .contact-block .phone {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--green); display: block;
+    margin: 24px 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .contact-block .phone-note {
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--copper);
+    opacity: 0.9;
+  }
+  .map-placeholder {
+    margin-top: 28px;
+    background: var(--green);
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--parch);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    opacity: 0.6;
+    border: 1px solid rgba(28,58,42,0.2);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green);
+    color: var(--parch);
+    text-align: center;
+    padding: 48px 24px 36px;
+    border-top: 1px solid rgba(196,116,59,0.2);
+  }
+  footer .foot-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--cream); margin-bottom: 8px;
+  }
+  footer .foot-logo span { color: var(--copper); }
+  footer p {
+    font-size: 0.8rem; opacity: 0.45; margin-top: 24px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    nav ul { display: none; }
+    .about, .info { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
+    .menu, .reviews { padding: 60px 20px; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Aščinica <span>Azur</span></a>
+  <ul>
+    <li><a href="#o-nama">O nama</a></li>
+    <li><a href="#jelovnik">Jelovnik</a></li>
+    <li><a href="#recenzije">Recenzije</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Domaća kuhinja · Gračanica</p>
+  <h1>
+    Aščinica
+    <em>Azur</em>
+  </h1>
+  <p class="hero-sub">Friška, domaća hrana kuhana srcem — onako kako je baka kuhala.</p>
+  <a href="#jelovnik" class="btn btn-solid">Pogledaj jelovnik</a>
+</section>
+
+<!-- KILIM DIVIDER 1 -->
+<svg class="kilim" viewBox="0 0 1440 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="28" fill="#E8DCC8"/>
+  <g fill="#1C3A2A" opacity="0.55">
+    <rect x="0" y="0" width="4" height="28"/>
+    <!-- Repeating geometric kilim motif -->
+    <script>/* pattern via inline repeat */</script>
+  </g>
+  <!-- Kilim pattern: repeating diamonds -->
+  <defs>
+    <pattern id="kilim" x="0" y="0" width="72" height="28" patternUnits="userSpaceOnUse">
+      <!-- center diamond -->
+      <polygon points="36,2 46,14 36,26 26,14" fill="#C4743B" opacity="0.8"/>
+      <polygon points="36,6 42,14 36,22 30,14" fill="#1C3A2A" opacity="0.6"/>
+      <!-- flanking bars -->
+      <rect x="0" y="13" width="22" height="2" fill="#C4743B" opacity="0.5"/>
+      <rect x="50" y="13" width="22" height="2" fill="#C4743B" opacity="0.5"/>
+      <!-- corner dots -->
+      <circle cx="0" cy="14" r="2.5" fill="#C4743B" opacity="0.6"/>
+      <circle cx="72" cy="14" r="2.5" fill="#C4743B" opacity="0.6"/>
+      <!-- small cross marks -->
+      <rect x="11" y="11" width="2" height="6" fill="#1C3A2A" opacity="0.4"/>
+      <rect x="8" y="13" width="8" height="2" fill="#1C3A2A" opacity="0.4"/>
+      <rect x="59" y="11" width="2" height="6" fill="#1C3A2A" opacity="0.4"/>
+      <rect x="56" y="13" width="8" height="2" fill="#1C3A2A" opacity="0.4"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="28" fill="url(#kilim)"/>
+</svg>
+
+<!-- ABOUT -->
+<section class="about" id="o-nama">
+  <div class="about-text">
+    <h2>Više od trideset godina — isti ukus, ista ljubav.</h2>
+    <p>Aščinica Azur je mjesto gdje se ne eksperimentiše s hranom. Kuhamo onako kako se oduvijek kuhalo u bosanskim domovima — svježe, masno tamo gdje treba, i uvijek toplo kad stigne na stol.</p>
+    <p>Samira i njen tim svaki dan pripremaju obroke koji se ne naručuju iz nekog centralnog skladišta. Sve je od rukē.</p>
+    <a href="#kontakt" class="btn" style="margin-top: 20px; color: var(--green); border-color: var(--green);">Naruči obrok</a>
+  </div>
+  <div class="about-stats">
+    <div class="stat-box">
+      <span class="stat-num">30+</span>
+      <span class="stat-label">Godina tradicije</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Svježe pripremljeno</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">★ 4.4</span>
+      <span class="stat-label">Google ocjena</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">🏠</span>
+      <span class="stat-label">Parking extra</span>
+    </div>
+  </div>
+</section>
+
+<!-- KILIM DIVIDER 2 -->
+<svg class="kilim" viewBox="0 0 1440 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="28" fill="#1C3A2A"/>
+  <defs>
+    <pattern id="kilim2" x="0" y="0" width="72" height="28" patternUnits="userSpaceOnUse">
+      <polygon points="36,2 46,14 36,26 26,14" fill="#C4743B" opacity="0.6"/>
+      <polygon points="36,6 42,14 36,22 30,14" fill="#E8DCC8" opacity="0.35"/>
+      <rect x="0" y="13" width="22" height="2" fill="#C4743B" opacity="0.35"/>
+      <rect x="50" y="13" width="22" height="2" fill="#C4743B" opacity="0.35"/>
+      <circle cx="0" cy="14" r="2.5" fill="#C4743B" opacity="0.45"/>
+      <circle cx="72" cy="14" r="2.5" fill="#C4743B" opacity="0.45"/>
+      <rect x="11" y="11" width="2" height="6" fill="#E8DCC8" opacity="0.25"/>
+      <rect x="8" y="13" width="8" height="2" fill="#E8DCC8" opacity="0.25"/>
+      <rect x="59" y="11" width="2" height="6" fill="#E8DCC8" opacity="0.25"/>
+      <rect x="56" y="13" width="8" height="2" fill="#E8DCC8" opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="28" fill="url(#kilim2)"/>
+</svg>
+
+<!-- MENU / SPECIALTIES -->
+<section class="menu" id="jelovnik">
+  <div class="section-title">
+    <span class="eyebrow">Naša kuhinja</span>
+    <h2>Što kuhamo svaki dan</h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <span class="menu-item-icon">🥣</span>
+      <h3>Topli obroci</h3>
+      <p>Varivo, čorba, grah — ono što Bosanac jede i pamti. Svaki dan drugačije, uvijek svježe.</p>
+    </div>
+    <div class="menu-item">
+      <span class="menu-item-icon">🥩</span>
+      <h3>Mesna jela</h3>
+      <p>Meso kuhano polako, na pravi način. Pileće, juneće — bez prečica.</p>
+    </div>
+    <div class="menu-item">
+      <span class="menu-item-icon">🫓</span>
+      <h3>Pite</h3>
+      <p>Domaće pite iz šporeta — burek, zeljanica, sirnica. Poseban specijalitet: pita od crnog brašna.</p>
+    </div>
+    <div class="menu-item">
+      <span class="menu-item-icon">🥛</span>
+      <h3>Mlaćenica</h3>
+      <p>Kultna mlaćenica od crnog brašna s pilećim mesom — specijalitet koji se ne može naći nigdje drugdje.</p>
+    </div>
+    <div class="menu-item">
+      <span class="menu-item-icon">🍳</span>
+      <h3>Doručak</h3>
+      <p>Topli doručak u jutarnjim satima. Naruči dan ranije — brzinski i kvalitetno.</p>
+    </div>
+    <div class="menu-item">
+      <span class="menu-item-icon">📦</span>
+      <h3>Dostava & Ponesi</h3>
+      <p>Naruči telefonom ili dođi po obrok. Porcije za jednu osobu ili za cijelu porodicu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KILIM DIVIDER 3 -->
+<svg class="kilim" viewBox="0 0 1440 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="28" fill="#2C2416"/>
+  <defs>
+    <pattern id="kilim3" x="0" y="0" width="72" height="28" patternUnits="userSpaceOnUse">
+      <polygon points="36,2 46,14 36,26 26,14" fill="#C4743B" opacity="0.5"/>
+      <polygon points="36,6 42,14 36,22 30,14" fill="#F0E8D5" opacity="0.2"/>
+      <rect x="0" y="13" width="22" height="2" fill="#C4743B" opacity="0.3"/>
+      <rect x="50" y="13" width="22" height="2" fill="#C4743B" opacity="0.3"/>
+      <circle cx="0" cy="14" r="2.5" fill="#C4743B" opacity="0.4"/>
+      <circle cx="72" cy="14" r="2.5" fill="#C4743B" opacity="0.4"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="28" fill="url(#kilim3)"/>
+</svg>
+
+<!-- REVIEWS -->
+<section class="reviews" id="recenzije">
+  <div class="section-title">
+    <span class="eyebrow">Što kažu gosti</span>
+    <h2>Hrana govori sama za sebe</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Samira i Niho su to doveli do savršenstva. Brzinski obroci. Kvalitetno, friško. Uvijek puno strpljivih konzumenata koji se ponovo vraćaju. Domaće i domaćinsko."</p>
+      <span class="review-author">Džingis Khan · Google recenzija</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Izvrsna tradicionalna hrana. Posebno pite — specijalitet je mlaćenica od crnog brašna s pilećim mesom. Nešto što nigdje drugdje nisi probao."</p>
+      <span class="review-author">Muhamed Okanovic · Google recenzija</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Hrana friško i kvalitetno 10/10, cijena povoljna, lokacija i parking extra. Najukusnija hrana u gradu — i to nije fraza."</p>
+      <span class="review-author">Adel Osmanovic · Google recenzija</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Dobra lokacija, dobra usluga, dobar izbor i uvijek sve toplo i svježe. Povoljne cijene po osobi, dostava funkcionira odlično."</p>
+      <span class="review-author">Razija Junuzović · Google recenzija</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Maslanica sa piletinom — extra! Hrana 5 zvjezdica bez razmišljanja. Sve pohvale za aščinicu Azur, hvala Samira."</p>
+      <span class="review-author">Adis Zečević & edib menzil · Google recenzija</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Hrana je odlična — to je van svake sumnje. Jedini savjet: uzeti više radnog osoblja kako bi doručak bio dostupan i za narudžbe ujutro. Samira, ovo je savjet, ne kritika."</p>
+      <span class="review-author">Hasan Avdić · Google recenzija</span>
+    </div>
+  </div>
+</section>
+
+<!-- KILIM DIVIDER 4 -->
+<svg class="kilim" viewBox="0 0 1440 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="28" fill="#E8DCC8"/>
+  <defs>
+    <pattern id="kilim4" x="0" y="0" width="72" height="28" patternUnits="userSpaceOnUse">
+      <polygon points="36,2 46,14 36,26 26,14" fill="#C4743B" opacity="0.7"/>
+      <polygon points="36,6 42,14 36,22 30,14" fill="#1C3A2A" opacity="0.45"/>
+      <rect x="0" y="13" width="22" height="2" fill="#C4743B" opacity="0.45"/>
+      <rect x="50" y="13" width="22" height="2" fill="#C4743B" opacity="0.45"/>
+      <circle cx="0" cy="14" r="2.5" fill="#C4743B" opacity="0.55"/>
+      <circle cx="72" cy="14" r="2.5" fill="#C4743B" opacity="0.55"/>
+      <rect x="11" y="11" width="2" height="6" fill="#1C3A2A" opacity="0.3"/>
+      <rect x="8" y="13" width="8" height="2" fill="#1C3A2A" opacity="0.3"/>
+      <rect x="59" y="11" width="2" height="6" fill="#1C3A2A" opacity="0.3"/>
+      <rect x="56" y="13" width="8" height="2" fill="#1C3A2A" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="28" fill="url(#kilim4)"/>
+</svg>
+
+<!-- INFO + CONTACT -->
+<section class="info" id="kontakt">
+  <div>
+    <h2>Radno vrijeme</h2>
+    <table class="hours-table">
+      <tr><td>Ponedjeljak – Petak</td><td>07:30 – 17:00</td></tr>
+      <tr><td>Subota</td><td>08:00 – 15:00</td></tr>
+      <tr><td>Nedjelja</td><td>Zatvoreno</td></tr>
+    </table>
+    <p class="hours-note">
+      ⚠️ Doručak narudžbe primamo <strong>dan ranije</strong>. Ujutro između 07:30–08:30 kapaciteti su popunjeni unaprijed zakazanim obrocima — molimo za razumijevanje.
+    </p>
+  </div>
+  <div class="contact-block">
+    <h2>Gdje smo i kako naručiti</h2>
+    <p>Nalazimo se u Gračanici, sa odličnim parkingom neposredno uz lokal.</p>
+    <span class="phone">📞 Nazovi za narudžbu</span>
+    <p class="phone-note">Narudžbe za doručak primamo dan ranije — za ručak zovi do 10h.</p>
+    <div class="map-placeholder">
+      📍 Aščinica Azur · Gračanica
+    </div>
+    <a href="#" class="btn" style="margin-top: 24px; display: inline-block; color: var(--green); border-color: var(--green);">Otvori u Google Maps</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">Aščinica <span>Azur</span></div>
+  <p>Domaća kuhinja · Gračanica · Bosna i Hercegovina</p>
+  <p style="margin-top: 8px;">© 2025 Aščinica Azur. Sva prava zadržana.</p>
+</footer>
+
+</body>
+</html>
